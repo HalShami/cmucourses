@@ -1,23 +1,48 @@
-# Redux Toolkit TypeScript Example
+# CMU Courses
 
-This example shows how to integrate Next.js with [Redux Toolkit](https://redux-toolkit.js.org).
+CMU Courses (AKA ScottyLabs Course Tool) is a web application designed to aid students at Carnegie Mellon University in
+browsing courses, including information about course evaluations and schedules. It is actively maintained
+by [ScottyLabs](https://scottylabs.org).
 
-The **Redux Toolkit** is a standardized way to write Redux logic (create actions and reducers, setup the store with some default middlewares like redux devtools extension). This example demonstrates each of these features with Next.js
+This is the second iteration of the Course Tool. The second version is a rewrite of the frontend and backend, with the
+inclusion of new features (currently a work-in-progress) such as:
 
-## Deploy your own
+- Search
+- Filters
+- Professor Search
+- Schedule Creation
 
-Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=next-example):
+This new version is currently deployed at [cmucourses.com](https://cmucourses.com). This project is currently undergoing
+development, so expect large changes to the codebase and features to be unstable.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/git/external?repository-url=https://github.com/vercel/next.js/tree/canary/examples/with-redux&project-name=with-redux&repository-name=with-redux)
+## Getting Started
 
-## How to use
+To get started, create a codespace from the github repository, then open it in VScode.
 
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [npm](https://docs.npmjs.com/cli/init) or [Yarn](https://yarnpkg.com/lang/en/docs/cli/create/) to bootstrap the example:
+Navigate to the terminal and install bun by running the following commands:
 
-```bash
-npx create-next-app --example with-redux with-redux-app
-# or
-yarn create next-app --example with-redux with-redux-app
+```
+curl -fsSL https://bun.sh/install | bash
+source /home/codespace/.bashrc
+bun install
+bun run dev
 ```
 
-Deploy it to the cloud with [Vercel](https://vercel.com/new?utm_source=github&utm_medium=readme&utm_campaign=next-example) ([Documentation](https://nextjs.org/docs/deployment)).
+Create a .env file in your root directory, and add the following line to the file:
+NEXT_PUBLIC_BACKEND_URL="http://localhost:3000"
+
+If course descriptions are not loading, set the public backend url to the local address of the 3000 port. (Make sure that the URL does not have the trailing backslash.)
+
+Ensure both 3000 and 3010 ports are set to public visibility.
+
+### Running local build
+
+Preview the local version of the code by right clicking on the 3010 port and view CMUcourses on your browser.
+
+## Technologies
+
+The Course Tool is built with several technologies.
+
+- The frontend is built using NextJS and React, Redux, Typescript and TailwindCSS.
+- The backend uses Express, MongoDB and JS.
+- The scrapers are written in JS.
